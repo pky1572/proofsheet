@@ -1,0 +1,30 @@
+{
+  "name": "proofsheet",
+  "version": "3.0.0",
+  "description": "校样（Proofsheet）网页设计作业流程与质量门禁：定方向、建页面、用可执行 lint 与真实浏览器渲染检查逐条校验，避免 AI 味页面。",
+  "entry": "SKILL.md",
+  "bin": {},
+  "reference": "references/",
+  "docs": [
+    "docs/SKILL-zh.md",
+    "docs/gates-zh.md",
+    "docs/SKILL-en-upstream.md",
+    "docs/README-zh.md",
+    "docs/UPSTREAM-DIFF.md",
+    "docs/VERIFICATION.md"
+  ],
+  "capabilities": [
+    "web-design",
+    "landing-page",
+    "design-review",
+    "html-lint",
+    "render-check",
+    "theme-deal"
+  ],
+  "upstream": {
+    "repo": "Nutlope/hallmark",
+    "version": "2.0.0",
+    "license": "MIT",
+    "localPatches": ["patches/0001-cjk-prompt-words.patch"]
+  }
+}

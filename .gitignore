@@ -1,0 +1,10 @@
+# render layer (downloaded Chromium, ~130 MB)
+.render/
+# local salt / capture state
+.hallmark/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+# generated theme index
+references/themes/index.json

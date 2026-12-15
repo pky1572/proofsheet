@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>城西面包房：每天两炉，卖完收炉</title>
+<meta name="description" content="城西区柳荫路的面包房，每天七点与下午三点各出一炉，卖完收炉。出炉时间、价格与到店方式都在这一页。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: 陶土 · hero: Settled · nav: wordmark left, one action right, hairline below · footer: address block in three lines · posture: restrained · job: 到店买面包 · surface: warm tinted paper */
+:root{
+  --color-paper: oklch(96% 0.014 78);
+  --color-paper-2: oklch(92.5% 0.019 78);
+  --color-ink: oklch(27% 0.025 60);
+  --color-ink-2: oklch(45% 0.024 62);
+  --color-rule: oklch(85% 0.018 78);
+  --color-accent: oklch(56% 0.13 38);
+  --color-accent-ink: oklch(97% 0.01 78);
+  --color-focus: oklch(45% 0.11 38);
+  --font-display: "Literata", Georgia, serif;
+  --font-body: "IBM Plex Sans", "PingFang SC", "Noto Sans SC", sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --space-9: 96px; --space-10: 128px;
+  --text-section: 40px;
+}
+html{ overflow-x: clip; }
+*, *::before, *::after{ box-sizing: border-box; }
+body{
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.62;
+}
+::selection{ background: var(--color-accent); color: var(--color-accent-ink); }
+html{ scrollbar-color: var(--color-rule) var(--color-paper); }
+a{ color: inherit; }
+:where(a, button):focus-visible{ outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.wrap{ max-width: 1120px; margin: 0 auto; padding: 0 var(--space-6); }
+nav{
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+nav .brand{ font-family: var(--font-display); font-size: 20px; }
+.act{
+  text-decoration: none;
+  background: var(--color-accent); color: var(--color-accent-ink);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 4px;
+  transition: background-color .15s ease-out;
+}
+.act:hover{ background: var(--color-focus); }
+.act:active{ background: var(--color-ink); }
+.hero{
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: var(--space-7); align-items: stretch;
+  min-height: calc(100svh - 128px);
+  padding: var(--space-9) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.hero > div{ display: flex; flex-direction: column; justify-content: center; }
+.hero > div:last-child{
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  padding: var(--space-6);
+}
+h1{
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(36px, 4.6vw, 60px); line-height: 1.06;
+  letter-spacing: -0.01em; text-wrap: balance;
+  overflow-wrap: break-word; min-width: 0;
+  margin: 0 0 var(--space-4);
+}
+.lede{ font-size: 19px; color: var(--color-ink-2); max-width: 34ch; margin: 0 0 var(--space-5); }
+.btn{
+  display: inline-block; text-decoration: none;
+  background: var(--color-accent); color: var(--color-accent-ink);
+  padding: var(--space-3) var(--space-5); border-radius: 4px;
+  transition: background-color .15s ease-out;
+}
+.btn:hover{ background: var(--color-focus); }
+.btn:active{ background: var(--color-ink); }
+.hours{ font-size: 15px; color: var(--color-ink-2); margin: var(--space-5) 0 0; }
+h2{
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(28px, 3.1vw, var(--text-section)); line-height: 1.18;
+  text-wrap: balance; margin: 0 0 var(--space-5);
+}
+section{ padding: var(--space-9) 0; border-bottom: 1px solid var(--color-rule); }
+section > h2{ margin-top: 0; }
+p{ max-width: 62ch; margin: 0 0 var(--space-4); }
+p:last-child{ margin-bottom: 0; }
+.mat{ margin: 0; width: 100%; }
+.mat div{
+  display: flex; justify-content: space-between; gap: var(--space-5);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.mat div:last-child{ border-bottom: 0; }
+.mat .name{ font-family: var(--font-display); }
+.mat .note{ color: var(--color-ink-2); font-size: 15px; display: block; margin-top: var(--space-1); max-width: 42ch; }
+.price{ font-variant-numeric: tabular-nums; white-space: nowrap; }
+table{ width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 16px; }
+th, td{ text-align: left; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-rule); font-weight: 400; }
+th{ font-size: 15px; color: var(--color-ink-2); }
+.hero table{ margin-top: var(--space-2); }
+.hero table caption{ text-align: left; font-size: 15px; color: var(--color-ink-2); padding-bottom: var(--space-2); }
+ol.steps{
+  margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  border-top: 1px solid var(--color-rule);
+  max-width: none;
+}
+ol.steps li{
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0;
+}
+.visit{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.visit div{ border-top: 1px solid var(--color-rule); padding-top: var(--space-4); }
+.visit h3{ font-family: var(--font-display); font-weight: 600; font-size: 20px; margin: 0 0 var(--space-2); }
+.visit p{ max-width: none; }
+.mat-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-6); }
+.mat-grid > div{ display: block; border-bottom: 1px solid var(--color-rule); padding: var(--space-4) 0; }
+footer{
+  padding: var(--space-8) 0 var(--space-9);
+  font-size: 15px; color: var(--color-ink-2);
+}
+footer p{ margin: 0 0 var(--space-2); }
+@media (max-width: 760px){
+  .hero{ grid-template-columns: minmax(0, 1fr); gap: var(--space-6); min-height: 0; padding: var(--space-7) 0; }
+  .visit{ grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  nav{ flex-wrap: wrap; gap: var(--space-3); }
+  section{ padding: var(--space-7) 0; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">城西面包房</span>
+    <a class="act" href="/order">看今日出炉</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>早上七点，<br>炉门第一次开。</h1>
+      <p class="lede">每天只做两炉，卖完收炉，不留到第二天。</p>
+      <a class="btn" href="/order">看今日出炉</a>
+      <p class="hours">周二到周日，7:00 到 15:00。周一修炉。</p>
+    </div>
+    <div>
+      <table>
+        <caption>今天的炉次，黑板上也是这张表</caption>
+        <thead><tr><th scope="col">时间</th><th scope="col">出炉</th><th scope="col">数量</th></tr></thead>
+        <tbody>
+          <tr><td>7:00</td><td>可颂、乡村面包</td><td>40 / 12</td></tr>
+          <tr><td>11:00</td><td>法棍</td><td>20</td></tr>
+          <tr><td>15:00</td><td>酸种吐司</td><td>16</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>今天有什么</h2>
+    <div class="mat">
+      <div>
+        <span class="name">可颂<span class="note">法式黄油，三折三次，烤到边缘起壳</span></span>
+        <span class="price">¥12</span>
+      </div>
+      <div>
+        <span class="name">乡村面包，半只<span class="note">黑麦与小麦各半，酸度轻，切面湿润</span></span>
+        <span class="price">¥18</span>
+      </div>
+      <div>
+        <span class="name">酸种吐司<span class="note">下午三点出炉，当天切片，不隔夜</span></span>
+        <span class="price">¥26</span>
+      </div>
+      <div>
+        <span class="name">肉桂卷<span class="note">只在周六做，一炉十二个</span></span>
+        <span class="price">¥15</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>面团在前一晚就开始了</h2>
+    <p>下午四点，黑麦与小麦混好，只加水与盐。室温放两小时，再进冷藏，放到第二天早上五点。</p>
+    <p>低温让面团慢慢发，酸味才不冲。五点取出，分割、整形，醒四十分钟；七点，炉子到二百四十度。</p>
+    <ol class="steps">
+      <li>16:00 和面，只用水、盐、面粉</li>
+      <li>18:00 进冷藏，低温发一夜</li>
+      <li>05:00 分割、整形、二次醒发</li>
+      <li>07:00 进炉，二十分钟，出炉</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>出炉时间</h2>
+    <table>
+      <thead><tr><th scope="col">时间</th><th scope="col">出炉</th><th scope="col">大约数量</th></tr></thead>
+      <tbody>
+        <tr><td>7:00</td><td>可颂、乡村面包</td><td>可颂 40 个，乡村 12 只</td></tr>
+        <tr><td>11:00</td><td>法棍</td><td>20 根</td></tr>
+        <tr><td>15:00</td><td>酸种吐司</td><td>16 条</td></tr>
+        <tr><td>周六 9:00</td><td>肉桂卷</td><td>12 个</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>来店</h2>
+    <div class="visit">
+      <div>
+        <h3>地址</h3>
+        <p>城西区柳荫路 14 号，一层，门口有一块黑板。</p>
+      </div>
+      <div>
+        <h3>怎么来</h3>
+        <p>公交车在柳荫路口站下，走两分钟。门口没有停车位，骑车可以锁在靠墙那一排。</p>
+      </div>
+      <div>
+        <h3>周一与预留</h3>
+        <p>周一不做面包，只卖前一天冻起来的乡村面包，价格一样。想留，前一天在店里说一声，或者打 footer 里的电话。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>常被问到的</h2>
+    <div class="mat mat-grid">
+      <div>
+        <span class="name">可以预订吗<span class="note">可以，一次五只以上，提前一天说。单个不预留，来晚了确实会没有。</span></span>
+      </div>
+      <div>
+        <span class="name">面包能放几天<span class="note">常温两天，切片冷冻放三周。吃之前喷点水，一百八十度回炉六分钟。</span></span>
+      </div>
+      <div>
+        <span class="name">可以只买半个吗<span class="note">乡村面包可以切半只卖，其他按整只。切开的当天吃完最好。</span></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>城西区柳荫路 14 号</p>
+    <p>周二到周日 7:00 到 15:00（周一修炉）</p>
+    <p>电话 010 0000 0000</p>
+  </footer>
+</div>
+</body>
+</html>

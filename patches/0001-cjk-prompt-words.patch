@@ -1,0 +1,30 @@
+--- ../../temp/upstream/skills/hallmark/scripts/theme.mjs	2026-12-14 17:21:38.437155879 +0800
++++ scripts/theme.mjs	2026-12-14 17:53:08.998108365 +0800
+@@ -116,7 +116,17 @@
+ const triple = (t) => `${t.paper.band}/${t.display.class}/${t.accent.band}`;
+ const words = (s) => (s || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter((w) => w.length > 2);
+ const ASK = new Set(['build', 'make', 'create', 'design', 'need', 'want', 'please', 'page', 'site', 'website', 'landing', 'called', 'for', 'and', 'the', 'with', 'that', 'this', 'our', 'your']);
+-const promptWords = (s) => words(s).filter((w) => !ASK.has(w));
++// CJK: `words()` keeps only [a-z0-9-], so a Chinese prompt yields no tokens at all and every
++// theme is dealt by genre alone. Unigrams and bigrams of each Han run are appended so Chinese
++// theme keywords can match. Scoped to promptWords so picture matching over the English corpus is untouched.
++const cjkWords = (s) => {
++  const out = [];
++  for (const run of (s || '').match(/[\u3400-\u4dbf\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]+/g) || []) {
++    for (let i = 0; i < run.length; i++) for (let n = 1; n <= 4 && i + n <= run.length; n++) out.push(run.slice(i, i + n));
++  }
++  return out.filter((w) => w.length > 0);
++};
++const promptWords = (s) => [...words(s), ...cjkWords(s)].filter((w) => !ASK.has(w));
+ const stem = (w) => { let x = w.replace(/(?:ing|ed)$/, ''); if (x.length < 3) x = w; return x.endsWith('ss') ? x : x.replace(/s$/, ''); };
+ const hueGap = (a, b) => { const d = Math.abs(((a - b) % 360 + 360) % 360); return Math.min(d, 360 - d); };
+ 
+@@ -231,7 +241,7 @@
+   const lastAxes = recent[0] && recent[0].axes ? String(recent[0].axes) : null;
+   const occupiedAxes = new Set(recent.map((r) => r.axes).filter(Boolean));
+   const bw = new Set(promptWords(prompt).map(stem));
+-  const slug = `${promptWords(prompt).slice(0, 4).join('-') || 'prompt'}-${createHash('sha1').update(prompt.trim().toLowerCase()).digest('hex').slice(0, 4)}`;
++  const slug = `${promptWords(prompt).filter((w) => /^[a-z0-9-]+$/.test(w)).slice(0, 4).join('-') || 'prompt'}-${createHash('sha1').update(prompt.trim().toLowerCase()).digest('hex').slice(0, 4)}`;
+   const seedBase = `${slug}·${projectSalt()}·${new Date().toISOString().slice(0, 10)}`;
+   const seedKey = `${seedBase}·r${reroll}`;
+   const rand = seededRand(seedBase);
